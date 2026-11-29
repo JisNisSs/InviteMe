@@ -217,6 +217,15 @@
       92% { transform: translateY(-4px); }
     }
 
+    .glide { animation: glide 2.4s ease-in-out infinite alternate; }
+    .gondola { animation: gondola 9s ease-in-out infinite alternate; }
+    .snow circle { animation: snow 5s linear infinite; }
+    .laugh text { animation: beat 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+
+    @keyframes glide { from { transform: translateX(-22px); } to { transform: translateX(22px); } }
+    @keyframes gondola { to { transform: translate(280px, 38px); } }
+    @keyframes snow { from { transform: translateY(-40px); opacity: 0; } 20% { opacity: 1; } to { transform: translateY(80px); opacity: 0; } }
+
     .route { stroke-dasharray: 7 9; animation: dash 1.4s linear infinite; }
 
     .bulb { animation: blink 1.2s steps(2, jump-none) infinite; }
@@ -370,11 +379,13 @@
 
     .time-grid {
       display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
     }
 
     .option { position: relative; cursor: pointer; }
+
+    .plan-grid .wide { grid-column: 1 / -1; }
 
     .option input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 
@@ -429,6 +440,7 @@
       font-size: 13px;
     }
 
+    .field input,
     .field textarea {
       width: 100%;
       min-height: 52px;
@@ -449,6 +461,7 @@
       line-height: 1.5;
     }
 
+    .field input:focus,
     .field textarea:focus {
       border-color: var(--accent);
       box-shadow: 0 0 0 4px rgba(162, 62, 98, .12);
@@ -518,7 +531,7 @@
       text-transform: uppercase;
     }
 
-    .ticket dd { margin: 0; font: 15px/1.35 var(--serif); }
+    .ticket dd { margin: 0; font: 15px/1.35 var(--serif); overflow-wrap: anywhere; }
 
     .ticket-stub {
       position: relative;
@@ -666,7 +679,7 @@
             </linearGradient>
             <!-- белый пушистый зайчик, (0,0) у лапок -->
             <g id="bunny">
-              <g fill="#fff" stroke="#e6d5e4" stroke-width="1.5">
+              <g fill="#fff" stroke="#c9b0c9" stroke-width="1.5">
                 <circle cx="24" cy="-15" r="10"/>
                 <ellipse cx="4" cy="-19" rx="23" ry="19"/>
                 <ellipse cx="-22" cy="-68" rx="7" ry="19" transform="rotate(-13 -22 -68)"/>
@@ -791,6 +804,82 @@
             </g>
             <g transform="translate(105 266) scale(0.95)"><g class="hop"><use href="#bunny"/></g></g>
           </g>
+
+          <!-- 4. Коньки на Медео -->
+          <g class="layer" data-layer="Коньки на Медео">
+            <path fill="#6d6aa0" d="M0 230 90 110l55 62 80-104 92 122 70-84 80 96 62-56 71 74v60H0Z"/>
+            <path fill="#fff" d="m90 110-24 32 17-6 9 12 11-11 14 6ZM225 68l-30 39 18-5 11 13 13-13 19 9ZM387 106l-23 28 15-5 9 11 11-11 13 7Z"/>
+            <path fill="#2f2a55" d="M0 214h600v66H0Z"/>
+            <ellipse cx="300" cy="262" rx="285" ry="46" fill="#cfe3f7" stroke="#fff" stroke-width="5"/>
+            <path d="M140 258q90 24 190-2M300 272q80 6 150-18" fill="none" stroke="#fff" stroke-width="2"/>
+            <rect x="238" y="158" width="124" height="30" rx="8" fill="#a23e62"/>
+            <text x="300" y="180" text-anchor="middle" fill="#fff4dc" font-size="19" letter-spacing="5" font-family="Georgia, serif">МЕДЕО</text>
+            <g fill="#2a1630" stroke="#2a1630" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+            <g transform="translate(270 262)"><g class="glide" style="animation-delay:0s">
+              <circle cx="0" cy="-52" r="9" stroke="none"/>
+              <path d="M0-40 6-20M6-20-8 0M6-20 24-8M2-34-18-28M2-34 20-40" fill="none"/>
+              <path d="M-16 3H0M18-5l14 6" fill="none" stroke="#7d8fb8" stroke-width="3"/>
+            </g></g>
+            <g transform="translate(350 256)"><g class="glide" style="animation-delay:-0.7s">
+              <circle cx="0" cy="-52" r="9" stroke="none"/>
+              <path d="M0-40 6-20M6-20-8 0M6-20 24-8M2-34-18-28M2-34 20-40" fill="none"/>
+              <path d="M-16 3H0M18-5l14 6" fill="none" stroke="#7d8fb8" stroke-width="3"/>
+            </g></g>
+            </g>
+            <g class="snow" fill="#fff"></g>
+            <g transform="translate(105 268) scale(0.85)"><g class="hop"><use href="#bunny"/></g></g>
+          </g>
+
+          <!-- 5. Горы и лыжи -->
+          <g class="layer" data-layer="Горы и лыжи">
+            <path fill="#5f6a9e" d="M0 250 130 70l80 100 100-132 140 180 60-76 90 112v26H0Z"/>
+            <path fill="#fff" d="m130 70-34 47 22-8 14 18 14-16 22 12ZM310 38l-43 57 28-9 16 20 18-20 30 14ZM510 142l-24 30 15-5 10 11 11-11 17 8Z"/>
+            <path d="M-10 92 610 176" stroke="#2a1630" stroke-width="2"/>
+            <g class="gondola">
+              <path d="M170 116v18" stroke="#2a1630" stroke-width="3"/>
+              <rect x="150" y="134" width="40" height="30" rx="9" fill="#d1436d"/>
+              <path d="M156 142h12v11h-12ZM173 142h12v11h-12Z" fill="#ffe3a3"/>
+            </g>
+            <path fill="#dbe6f8" d="M0 214q170-26 330 24t270 6v36H0Z"/>
+            <g fill="#2c4a52"><path d="M60 232h-18l12-18h-7l13-22 13 22h-7l12 18Z"/><path d="M505 244h-18l12-18h-7l13-22 13 22h-7l12 18Z"/><path d="M552 252h-18l12-18h-7l13-22 13 22h-7l12 18Z"/></g>
+            <g transform="translate(335 236) rotate(14)"><g class="glide" fill="#2a1630" stroke="#2a1630" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="2" cy="-46" r="9" stroke="none"/>
+              <path d="M0-34-6-17 6-9 2 0M-1-28 18-20" fill="none"/>
+              <path d="M18-20 4 2M-30 3H30" fill="none" stroke="#d1436d" stroke-width="4"/>
+            </g></g>
+            <g class="snow" fill="#fff"></g>
+            <g transform="translate(150 268) scale(0.85)"><g class="hop"><use href="#bunny"/></g></g>
+          </g>
+
+          <!-- 6. Стендап -->
+          <g class="layer" data-layer="Стендап">
+            <rect width="600" height="280" fill="#3a1c35"/>
+            <path d="M0 40h600M0 76h600M0 112h600M0 148h600M0 184h600" stroke="#54294a" stroke-width="2" stroke-dasharray="54 4"/>
+            <path class="beam" d="M262 0h76l90 232H172Z" fill="#ffe3a3" opacity=".25"/>
+            <path fill="#8d2446" d="M0 0h86q-8 120-40 232H0ZM600 0h-86q8 120 40 232h46Z"/>
+            <text x="300" y="68" text-anchor="middle" fill="#ffd1dc" stroke="#ff6f97" stroke-width="1" font-size="34" letter-spacing="8" font-family="Georgia, serif">СТЕНДАП</text>
+            <path d="M0 232h600v48H0Z" fill="#6b3a3f"/>
+            <ellipse cx="300" cy="240" rx="130" ry="14" fill="#ffe3a3" opacity=".35"/>
+            <path d="M300 238V142M280 240h40" stroke="#140a14" stroke-width="5" stroke-linecap="round"/>
+            <rect x="291" y="118" width="18" height="30" rx="9" fill="#cfd3dc"/>
+            <g class="laugh" fill="#ffe08a" font-size="20" font-family="Georgia, serif">
+              <text x="150" y="130">ха-ха!</text>
+              <text x="405" y="112">ахаха</text>
+            </g>
+            <g transform="translate(350 240) scale(0.9)"><g class="hop"><use href="#bunny"/></g></g>
+            <g fill="#140a14"><circle cx="70" cy="272" r="22"/><circle cx="140" cy="282" r="26"/><circle cx="225" cy="276" r="20"/><circle cx="385" cy="280" r="24"/><circle cx="465" cy="272" r="21"/><circle cx="540" cy="282" r="26"/></g>
+          </g>
+
+          <!-- 7. Свой вариант -->
+          <g class="layer" data-layer="Свой вариант">
+            <path fill="#2d1638" d="M0 280v-38q150-30 300 0t300-6v44Z"/>
+            <g fill="#fff"><circle cx="333" cy="152" r="7"/><circle cx="352" cy="135" r="11"/><ellipse cx="420" cy="90" rx="76" ry="48"/></g>
+            <text x="420" y="110" text-anchor="middle" fill="#a23e62" font-size="58" font-family="Georgia, serif">?</text>
+            <g class="laugh" font-size="30" text-anchor="middle">
+              <text x="95" y="115">☕</text><text x="165" y="70">🎨</text><text x="180" y="170">🎳</text><text x="525" y="175">🎡</text><text x="80" y="195">⛸️</text>
+            </g>
+            <g transform="translate(300 255) scale(1.25)"><g class="hop"><use href="#bunny"/></g></g>
+          </g>
         </svg>
 
         <div class="stage-top">
@@ -828,7 +917,7 @@
 
         <form id="choice" class="screen" novalidate hidden>
           <p class="eyebrow">Выберите удобный вариант</p>
-          <h1 tabindex="-1">Как пройдёт этот вечер?</h1>
+          <h1 tabindex="-1">Как проведём время?</h1>
 
           <fieldset>
             <legend class="label">Направление</legend>
@@ -845,8 +934,29 @@
                 <input type="radio" name="plan" value="Красивый вечер">
                 <span><b>🕯️</b><strong>Красивый вечер</strong><small>Красивое место и хороший вечер</small></span>
               </label>
+              <label class="option">
+                <input type="radio" name="plan" value="Коньки на Медео">
+                <span><b>⛸️</b><strong>Коньки</strong><small>Каток на Медео</small></span>
+              </label>
+              <label class="option">
+                <input type="radio" name="plan" value="Горы и лыжи">
+                <span><b>🏔️</b><strong>Горы</strong><small>Лыжи или канатка на Шымбулаке</small></span>
+              </label>
+              <label class="option">
+                <input type="radio" name="plan" value="Стендап">
+                <span><b>🎤</b><strong>Стендап</strong><small>Чтобы вместе посмеяться</small></span>
+              </label>
+              <label class="option wide">
+                <input type="radio" name="plan" value="Свой вариант">
+                <span><b>✨</b><strong>Выберу сама</strong><small>Напишите, куда хочется</small></span>
+              </label>
             </div>
           </fieldset>
+
+          <label class="field" id="custom-field" hidden>
+            <span class="label">Ваш вариант</span>
+            <input id="custom-plan" type="text" maxlength="80" placeholder="Например: боулинг, выставка, кофе в горах…">
+          </label>
 
           <div class="field">
             <span class="label" id="date-label">Дата</span>
@@ -864,7 +974,7 @@
             <textarea id="comment" maxlength="300" placeholder="Например: мне удобнее чуть позже или предложу другой вариант…"></textarea>
           </label>
 
-          <button class="button primary submit" type="submit">Выбрать этот вечер <span>→</span></button>
+          <button class="button primary submit" type="submit">Выбрать этот план <span>→</span></button>
 
           <p class="notice" id="error" role="alert" hidden></p>
 
@@ -876,7 +986,7 @@
 
         <div id="accepted" class="screen" hidden>
           <p class="eyebrow">Договорились</p>
-          <h1 tabindex="-1">Вечер выбран</h1>
+          <h1 tabindex="-1">Всё выбрано</h1>
           <p class="lead">Осталось отправить ответ — и встреча официально в календаре.</p>
 
           <div class="ticket">
@@ -1005,6 +1115,13 @@
         svgCircle($("#lamps"), x, y + 6, 5, "bulb");
       }
 
+      document.querySelectorAll(".snow").forEach((snow) => {
+        for (let i = 0; i < 40; i++) {
+          svgCircle(snow, (i * 97) % 600, 40 + ((i * 59) % 160), i % 3 ? 1.6 : 2.6);
+          snow.lastChild.style.animationDelay = `${-(i % 10) / 2}s`;
+        }
+      });
+
       for (let i = 0; i < 18; i++) {
         const heart = document.createElement("i");
         heart.textContent = i % 3 ? "♥" : "✦";
@@ -1068,6 +1185,9 @@
 
       /* [верх неба, середина, горизонт, звёзды, солнце x, y, цвет] */
       const skies = {
+        "12:00": ["#4a78c4", "#86b4e8", "#d8ecfb", 0,   470, 60,  "#fff1b0"],
+        "14:00": ["#4f74bd", "#8fb2e2", "#e8e9f6", 0,   500, 78,  "#ffeaa6"],
+        "16:00": ["#52629f", "#b08fc0", "#ffd9b0", 0,   500, 105, "#ffe0a0"],
         "18:00": ["#4b4a8c", "#e07a7c", "#ffd08a", 0,   470, 120, "#ffe2a8"],
         "18:30": ["#443a78", "#cc6479", "#ffbb7d", .1,  480, 145, "#ffc98c"],
         "19:00": ["#3b2152", "#a8476f", "#ffab7a", .25, 490, 165, "#ffad7d"],
@@ -1085,6 +1205,10 @@
 
       const choice = $("#choice");
       const selected = (field) => choice.querySelector(`input[name="${field}"]:checked`).value;
+
+      const OWN = "Свой вариант";
+      const planText = () =>
+        selected("plan") === OWN ? $("#custom-plan").value.trim() : selected("plan");
 
       const setSky = (time) => {
         const [a, b, c, stars, x, y, color] = skies[time];
@@ -1165,7 +1289,11 @@
           : `Дата: с ${dayMonth(availableFrom)} по ${dayMonth(availableTo)}`;
 
       choice.addEventListener("change", (event) => {
-        if (event.target.name === "plan") setLayer(selected("plan"));
+        if (event.target.name === "plan") {
+          setLayer(selected("plan"));
+          $("#custom-field").hidden = selected("plan") !== OWN;
+          $("#error").hidden = true;
+        }
         if (event.target.name === "time") setSky(selected("time"));
       });
 
@@ -1201,6 +1329,7 @@
 
         const error = $("#error");
         const problem =
+          !planText() ? "Напишите свой вариант." :
           !dateInput.value ? "Сначала выберите дату." : "";
 
         if (problem) {
@@ -1213,13 +1342,13 @@
         const plural = new Intl.PluralRules("ru-RU").select(days);
         const word = { one: "день", few: "дня" }[plural] || "дней";
 
-        $("#sum-plan").textContent = selected("plan");
+        $("#sum-plan").textContent = planText();
         $("#sum-date").textContent = formatDate(dateInput.value);
         $("#sum-time").textContent = selected("time");
         $("#countdown").textContent =
           days === 0 ? "Это уже сегодня ✨" :
           days === 1 ? "Увидимся завтра ✨" :
-          `До вечера ${days} ${word}`;
+          `До встречи ${days} ${word}`;
 
         show("accepted");
         burst();
@@ -1258,7 +1387,7 @@
 
       $("#send-yes").addEventListener("click", () => {
         const base =
-          `Приглашение принято 💌\nДата: ${formatDate(dateInput.value)}\nВремя: ${selected("time")}\nПлан: ${selected("plan")}`;
+          `Приглашение принято 💌\nДата: ${formatDate(dateInput.value)}\nВремя: ${selected("time")}\nПлан: ${planText()}`;
 
         openWhatsapp(withComment(base, "#comment"), $("#send-yes-note"));
       });
@@ -1285,7 +1414,7 @@
           `DTSTAMP:${stamp}`,
           `DTSTART:${start}`,
           `DTEND:${end}`,
-          `SUMMARY:Свидание: ${selected("plan")}`,
+          `SUMMARY:Свидание: ${planText().replace(/[\\;,]/g, "\\$&")}`,
           "END:VEVENT",
           "END:VCALENDAR"
         ].join("\r\n")], { type: "text/calendar" });
