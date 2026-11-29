@@ -78,7 +78,7 @@
       display: grid;
       place-content: center;
       justify-items: center;
-      gap: 34px;
+      gap: 80px;
       padding: 24px;
       background: radial-gradient(circle at 50% 45%, #5b2a4d, #22112c 75%);
       transition: opacity .5s ease .55s, visibility 0s linear 1.05s;
@@ -206,6 +206,15 @@
       opacity: 1;
       visibility: visible;
       transition: opacity .6s ease;
+    }
+
+    .hop { animation: hop 2.2s ease-in-out infinite; }
+
+    @keyframes hop {
+      0%, 55%, 100% { transform: translateY(0); }
+      70% { transform: translateY(-14px); }
+      85% { transform: translateY(0); }
+      92% { transform: translateY(-4px); }
     }
 
     .route { stroke-dasharray: 7 9; animation: dash 1.4s linear infinite; }
@@ -626,6 +635,7 @@
 
     <button class="envelope" id="envelope" type="button" aria-label="Открыть конверт">
       <svg viewBox="0 0 300 200" aria-hidden="true">
+        <use href="#bunny" transform="translate(232 50) scale(1.25)"/>
         <rect width="300" height="200" rx="14" fill="#f3d3d3"/>
         <path d="M0 14 150 120 300 14V186q0 14-14 14H14Q0 200 0 186Z" fill="#fbe4e0"/>
         <path d="M4 196 120 100M296 196 180 100" stroke="#e5b8bd" stroke-width="2"/>
@@ -654,6 +664,30 @@
               <stop class="sky-stop" id="sky-b" offset=".6" stop-color="#a8476f"/>
               <stop class="sky-stop" id="sky-c" offset="1" stop-color="#ffab7a"/>
             </linearGradient>
+            <!-- белый пушистый зайчик, (0,0) у лапок -->
+            <g id="bunny">
+              <g fill="#fff" stroke="#e6d5e4" stroke-width="1.5">
+                <circle cx="24" cy="-15" r="10"/>
+                <ellipse cx="4" cy="-19" rx="23" ry="19"/>
+                <ellipse cx="-22" cy="-68" rx="7" ry="19" transform="rotate(-13 -22 -68)"/>
+                <ellipse cx="-3" cy="-69" rx="7" ry="19" transform="rotate(13 -3 -69)"/>
+                <path d="M-12-60q7-3 11 3 8 0 8 8 6 5 2 12 2 8-6 11-3 8-11 6-4 5-10 1-9 2-11-6-8-3-6-11-4-8 3-12 0-9 9-9 4-6 11-3Z"/>
+                <ellipse cx="-14" cy="-3" rx="10" ry="5.5"/>
+                <ellipse cx="9" cy="-3" rx="11" ry="5.5"/>
+              </g>
+              <g fill="#ffb7c9">
+                <ellipse cx="-22" cy="-69" rx="3" ry="12" transform="rotate(-13 -22 -69)"/>
+                <ellipse cx="-3" cy="-70" rx="3" ry="12" transform="rotate(13 -3 -70)"/>
+                <ellipse cx="-24" cy="-33" rx="4.5" ry="3" opacity=".7"/>
+                <ellipse cx="0" cy="-33" rx="4.5" ry="3" opacity=".7"/>
+                <path d="M-15-37h6l-3 4Z"/>
+              </g>
+              <g fill="#3a2038">
+                <circle cx="-19" cy="-42" r="2.8"/>
+                <circle cx="-5" cy="-42" r="2.8"/>
+              </g>
+              <path d="M-16-30q2 3 4 0 2 3 4 0" fill="none" stroke="#3a2038" stroke-width="1.2" stroke-linecap="round"/>
+            </g>
             <radialGradient id="halo">
               <stop offset="0" stop-color="#ffd98a" stop-opacity=".8"/>
               <stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
@@ -689,6 +723,7 @@
               </animateMotion>
             </g>
             <path class="heart" d="M300 150c-38-23-24-52 0-31 24-21 38 8 0 31Z" fill="#ff8fab"/>
+            <g transform="translate(300 268) scale(0.85)"><g class="hop"><use href="#bunny"/></g></g>
           </g>
 
           <!-- 1. Кино -->
@@ -704,6 +739,7 @@
             <rect x="372" y="146" width="62" height="80" rx="5" fill="#b9a4e0"/>
             <g font-size="30" text-anchor="middle"><text x="197" y="197">🎬</text><text x="403" y="197">🍿</text></g>
             <path class="beam" d="M255 248 190 280h220l-65-32Z" fill="#ffd98a" opacity=".3"/>
+            <g transform="translate(92 266) scale(1)"><g class="hop"><use href="#bunny"/></g></g>
           </g>
 
           <!-- 2. Прогулка -->
@@ -730,6 +766,7 @@
               </g>
             </g>
             <path class="heart" d="M295 150c-15-9-10-21 0-12 10-9 15 3 0 12Z" fill="#ff8fab"/>
+            <g transform="translate(200 266) scale(0.85)"><g class="hop"><use href="#bunny"/></g></g>
           </g>
 
           <!-- 3. Красивый вечер -->
@@ -752,6 +789,7 @@
               <path d="M165 175v55h38v28M168 230v28"/>
               <path d="M435 175v55h-38v28M432 230v28"/>
             </g>
+            <g transform="translate(105 266) scale(0.95)"><g class="hop"><use href="#bunny"/></g></g>
           </g>
         </svg>
 
@@ -985,7 +1023,7 @@
       const burst = () => {
         if (reducedMotion) return;
 
-        const pieces = ["♥", "✦", "🌸", "✨", "💗"];
+        const pieces = ["♥", "🐰", "🌸", "✨", "💗"];
 
         for (let i = 0; i < 70; i++) {
           const piece = document.createElement("span");
