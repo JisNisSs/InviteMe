@@ -403,11 +403,14 @@
     }
 
     .quick-dates {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
     }
+
+    .quick-dates .chip { padding: 8px 0; }
+    .quick-dates small { display: block; color: var(--muted); font-size: 11px; }
+    .quick-dates b { display: block; font: 600 17px var(--serif); }
 
     .chip {
       height: auto;
@@ -417,7 +420,6 @@
       font-size: 13px;
     }
 
-    .field input,
     .field textarea {
       width: 100%;
       min-height: 52px;
@@ -438,7 +440,6 @@
       line-height: 1.5;
     }
 
-    .field input:focus,
     .field textarea:focus {
       border-color: var(--accent);
       box-shadow: 0 0 0 4px rgba(162, 62, 98, .12);
@@ -772,7 +773,7 @@
           <h1 tabindex="-1"><span id="recipient-title">Гость</span>, разрешите пригласить вас на свидание?</h1>
 
           <p class="lead">
-            Мы пока мало знакомы, и это легко исправить одним хорошим вечером.
+            Мы пока знакомы только по переписке, и это легко исправить одним хорошим вечером.
             Вам остаётся только выбрать направление и удобное время.
           </p>
 
@@ -810,9 +811,9 @@
           </fieldset>
 
           <div class="field">
-            <label class="label" for="date">Дата</label>
-            <div class="quick-dates" id="quick-dates"></div>
-            <input id="date" type="date">
+            <span class="label" id="date-label">Дата</span>
+            <div class="quick-dates" id="quick-dates" role="group" aria-labelledby="date-label"></div>
+            <input id="date" type="hidden">
           </div>
 
           <fieldset>
@@ -905,13 +906,17 @@
       /*
       ======================================
       НАСТРОЙКИ ДЛЯ КЛИЕНТА
-      МЕНЯТЬ НУЖНО ТОЛЬКО ЭТИ ДВЕ СТРОКИ
+      МЕНЯТЬ НУЖНО ТОЛЬКО ЭТИ СТРОКИ
       ======================================
       */
 
       const recipientName = "Гость";
 
       const destination = "77714655885";
+
+      /* свободные дни, формат ГГГГ-ММ-ДД, включительно */
+      const availableFrom = "2026-12-10";
+      const availableTo = "2026-12-23";
 
       /*
       Номер WhatsApp пишется БЕЗ +
@@ -1076,44 +1081,50 @@
 
       const today = new Date();
       today.setHours(12, 0, 0, 0);
-      dateInput.min = toIso(today);
 
-      const markQuickDate = () => {
-        document.querySelectorAll("#quick-dates .chip").forEach((chip) => {
-          chip.setAttribute("aria-pressed", String(chip.dataset.date === dateInput.value));
-        });
-      };
+      /* прошедшие дни не показываем */
+      const firstDay = toIso(today) > availableFrom ? toIso(today) : availableFrom;
 
-      /* ближайшие пятницы и выходные, начиная с завтра */
-      for (let offset = 1, added = 0; added < 4; offset++) {
-        const date = new Date(today);
-        date.setDate(date.getDate() + offset);
-
-        if (![5, 6, 0].includes(date.getDay())) continue;
-
+      for (
+        const date = new Date(`${firstDay}T12:00:00`);
+        toIso(date) <= availableTo;
+        date.setDate(date.getDate() + 1)
+      ) {
         const chip = document.createElement("button");
         chip.type = "button";
         chip.className = "chip";
         chip.dataset.date = toIso(date);
         chip.setAttribute("aria-pressed", "false");
-        chip.textContent = new Intl.DateTimeFormat("ru-RU", {
-          weekday: "short", day: "numeric", month: "short"
-        }).format(date);
+        chip.setAttribute("aria-label", new Intl.DateTimeFormat("ru-RU", {
+          weekday: "long", day: "numeric", month: "long"
+        }).format(date));
+
+        const weekday = document.createElement("small");
+        weekday.textContent = new Intl.DateTimeFormat("ru-RU", { weekday: "short" }).format(date);
+        const number = document.createElement("b");
+        number.textContent = date.getDate();
+        chip.append(weekday, number);
 
         chip.addEventListener("click", () => {
           dateInput.value = chip.dataset.date;
           $("#error").hidden = true;
-          markQuickDate();
+
+          document.querySelectorAll("#quick-dates .chip").forEach((other) => {
+            other.setAttribute("aria-pressed", String(other === chip));
+          });
         });
 
         $("#quick-dates").append(chip);
-        added++;
       }
 
-      dateInput.addEventListener("input", () => {
-        $("#error").hidden = true;
-        markQuickDate();
-      });
+      const dayMonth = (value) =>
+        new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long" })
+          .format(new Date(`${value}T12:00:00`));
+
+      $("#date-label").textContent =
+        firstDay > availableTo
+          ? "Дата: свободные дни закончились"
+          : `Дата: с ${dayMonth(availableFrom)} по ${dayMonth(availableTo)}`;
 
       choice.addEventListener("change", (event) => {
         if (event.target.name === "plan") setLayer(selected("plan"));
@@ -1152,9 +1163,7 @@
 
         const error = $("#error");
         const problem =
-          !dateInput.value ? "Сначала выберите дату." :
-          dateInput.value < dateInput.min ? "Эта дата уже прошла — выберите другую." :
-          "";
+          !dateInput.value ? "Сначала выберите дату." : "";
 
         if (problem) {
           error.textContent = problem;
